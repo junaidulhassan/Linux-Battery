@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Linux-Battery Monitor
+Comment=Records battery history and sends battery alerts
+Exec=linux-battery --background
+Icon=io.github.linuxbattery.LinuxBattery
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=10

@@ -1,0 +1,89 @@
+#!/usr/bin/python3
+import os
+import re
+import sys
+from pathlib import Path
+
+POWER_SUPPLY_ROOT = Path("/sys/class/power_supply")
+NAME_PATTERN = re.compile(r"^[A-Za-z0-9_.:-]{1,64}$")
+
+
+def fail(message, status=2):
+    print(message, file=sys.stderr)
+    sys.exit(status)
+
+
+def battery_directory(name):
+    if not NAME_PATTERN.match(name) or name.strip(".") == "":
+        fail("Invalid battery name")
+    directory = POWER_SUPPLY_ROOT / name
+    if not directory.is_symlink():
+        fail("Invalid battery path")
+    try:
+        if (directory / "type").read_text().strip() != "Battery":
+            fail("Not a battery")
+    except OSError:
+        fail("Battery not found")
+    return directory
+
+
+def write_value(path, value):
+    with open(path, "w") as handle:
+        handle.write(str(value))
+
+
+def set_thresholds(name, start_text, end_text):
+    directory = battery_directory(name)
+    try:
+        start, end = int(start_text), int(end_text)
+    except ValueError:
+        fail("Thresholds must be integers")
+    if not (0 <= start < end <= 100):
+        fail("Thresholds must satisfy 0 <= start < end <= 100")
+    start_file = directory / "charge_control_start_threshold"
+    end_file = directory / "charge_control_end_threshold"
+    if not end_file.exists():
+        fail("This battery does not support charge thresholds")
+    orders = [(end_file, end), (start_file, start)], [(start_file, start), (end_file, end)]
+    last_error = None
+    for order in orders:
+        try:
+            for path, value in order:
+                if path.exists():
+                    write_value(path, value)
+            return
+        except OSError as error:
+            last_error = error
+    fail(f"Kernel rejected thresholds: {last_error}")
+
+
+def set_charge_mode(name, mode):
+    directory = battery_directory(name)
+    modes_file = directory / "charge_types"
+    if not modes_file.exists():
+        modes_file = directory / "charge_type"
+    try:
+        available = modes_file.read_text().replace("[", "").replace("]", "").split()
+    except OSError:
+        fail("Charge modes are not supported")
+    if mode not in available:
+        fail(f"Unsupported mode. Choose one of: {', '.join(available)}")
+    try:
+        write_value(modes_file, mode)
+    except OSError as error:
+        fail(f"Kernel rejected mode: {error}")
+
+
+def main(arguments):
+    if os.geteuid() != 0:
+        fail("This helper must run as root through pkexec", 1)
+    if len(arguments) == 4 and arguments[0] == "thresholds":
+        set_thresholds(*arguments[1:])
+    elif len(arguments) == 3 and arguments[0] == "charge-mode":
+        set_charge_mode(*arguments[1:])
+    else:
+        fail("Usage: linux-battery-helper thresholds NAME START END | charge-mode NAME MODE")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Linux-Battery
+GenericName=Battery Monitor
+Comment=Battery health, charger details, power statistics and history
+Exec=linux-battery
+Icon=io.github.linuxbattery.LinuxBattery
+Terminal=false
+Categories=GTK;GNOME;System;Monitor;
+Keywords=battery;power;charger;health;cycles;energy;watt;laptop;
+StartupNotify=true
+DBusActivatable=false
+SingleMainWindow=true

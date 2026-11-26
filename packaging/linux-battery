@@ -1,0 +1,8 @@
+#!/usr/bin/python3
+import sys
+
+sys.path.insert(0, "/usr/lib/linux-battery")
+
+from linux_battery.main import main
+
+sys.exit(main(sys.argv))

@@ -1,0 +1,163 @@
+.page-content {
+  padding: 24px 18px 36px 18px;
+}
+
+.hero {
+  padding: 22px 26px;
+  border-radius: 18px;
+}
+
+.hero-title {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.hero-subtitle {
+  font-size: 15px;
+  opacity: 0.75;
+}
+
+.hero-detail {
+  font-size: 13px;
+  opacity: 0.65;
+}
+
+.stat-tile {
+  padding: 14px 16px;
+  border-radius: 14px;
+  transition: background-color 200ms ease-out, box-shadow 200ms ease-out, transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.stat-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px alpha(black, 0.10), 0 0 0 1px alpha(currentColor, 0.06);
+}
+
+.stat-title {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+.stat-icon {
+  opacity: 0.7;
+}
+
+.stat-value {
+  font-size: 22px;
+  font-weight: 800;
+  font-feature-settings: "tnum";
+}
+
+.stat-caption {
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.tone-accent .stat-icon {
+  color: @accent_color;
+  opacity: 1;
+}
+
+.chart-card {
+  padding: 14px 16px 10px 16px;
+  border-radius: 14px;
+}
+
+.chart-current {
+  font-weight: 800;
+  font-size: 15px;
+  font-feature-settings: "tnum";
+}
+
+.swatch {
+  min-width: 10px;
+  min-height: 10px;
+  border-radius: 999px;
+}
+
+.swatch-blue { background-color: #1c71d8; }
+.swatch-orange { background-color: #e66100; }
+.swatch-purple { background-color: #813d9c; }
+.swatch-teal { background-color: #0e7c86; }
+.swatch-red { background-color: #c01c28; }
+.swatch-green { background-color: #26a269; }
+
+.pill {
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pill-success { background-color: alpha(#2ec27e, 0.18); color: #1b8553; }
+.pill-warning { background-color: alpha(#e5a50a, 0.20); color: #9c6e03; }
+.pill-error { background-color: alpha(#e01b24, 0.16); color: #c01c28; }
+.pill-neutral { background-color: alpha(currentColor, 0.09); }
+.pill-accent { background-color: alpha(#3584e4, 0.16); color: #1c71d8; }
+
+.section-title {
+  font-size: 16px;
+  font-weight: 800;
+  margin-top: 6px;
+}
+
+.section-caption {
+  font-size: 13px;
+  opacity: 0.65;
+}
+
+.score-value {
+  font-size: 46px;
+  font-weight: 900;
+  font-feature-settings: "tnum";
+}
+
+.score-card {
+  padding: 18px 20px;
+  border-radius: 14px;
+}
+
+.tip-row {
+  padding: 4px 0;
+}
+
+.row-value {
+  font-weight: 600;
+}
+
+.process-name {
+  font-weight: 700;
+}
+
+.process-bar trough {
+  min-height: 6px;
+  border-radius: 999px;
+}
+
+.process-bar progress {
+  min-height: 6px;
+  border-radius: 999px;
+}
+
+.event-dot {
+  min-width: 10px;
+  min-height: 10px;
+  border-radius: 999px;
+}
+
+.event-plugged { background-color: #2ec27e; }
+.event-unplugged { background-color: #e66100; }
+.event-status { background-color: alpha(currentColor, 0.35); }
+
+.mono {
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.hint-banner {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background-color: alpha(currentColor, 0.05);
+}

@@ -1,0 +1,11 @@
+.swatch-blue { background-color: #62a0ea; }
+.swatch-orange { background-color: #ffa348; }
+.swatch-purple { background-color: #c061cb; }
+.swatch-teal { background-color: #4fd1d9; }
+.swatch-red { background-color: #ff7b63; }
+.swatch-green { background-color: #57e389; }
+.pill-success { color: #57e389; }
+.pill-warning { color: #f6d32d; }
+.pill-error { color: #ff7b63; }
+.pill-accent { color: #78aeed; }
+.stat-tile:hover { box-shadow: 0 6px 18px alpha(black, 0.35), 0 0 0 1px alpha(currentColor, 0.08); }

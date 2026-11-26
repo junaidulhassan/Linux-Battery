@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.linuxbattery.LinuxBattery</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <name>Linux-Battery</name>
+  <summary>Battery health, charger details and power statistics</summary>
+  <description>
+    <p>Linux-Battery shows everything about your laptop battery, charger and power use in a native GNOME interface.</p>
+    <ul>
+      <li>Battery health, wear level, cycle count and capacity in Wh and mAh</li>
+      <li>Live charts of charge level, power draw, voltage and current</li>
+      <li>AC and USB-C Power Delivery charger details</li>
+      <li>Charge limit control and power profile switching</li>
+      <li>Long-term history, a capacity trend, and usage statistics</li>
+      <li>Smart notifications for low battery, charge limit, heat and unusual drain</li>
+      <li>CSV and JSON export, plus a printable battery report</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.linuxbattery.LinuxBattery.desktop</launchable>
+  <developer id="io.github.linuxbattery">
+    <name>Junaid Ul Hassan</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.1" date="2026-11-26">
+      <description><p>New black-and-white logo and author credits.</p></description>
+    </release>
+    <release version="1.0.0" date="2026-11-26"/>
+  </releases>
+</component>

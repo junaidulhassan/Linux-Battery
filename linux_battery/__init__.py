@@ -1,0 +1,6 @@
+APP_ID = "io.github.linuxbattery.LinuxBattery"
+MONITOR_ID = APP_ID + ".Monitor"
+APP_NAME = "Linux-Battery"
+VERSION = "1.0.1"
+AUTHOR = "Junaid Ul Hassan"
+AUTHOR_TITLE = "Professional Software Engineer"
