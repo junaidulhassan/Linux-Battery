@@ -57,23 +57,6 @@ Use the system Python (`/usr/bin/python3`). A conda or pyenv interpreter won't h
 | `Ctrl+?` | Keyboard shortcuts |
 | `Ctrl+Q` | Quit |
 
-## Project layout
-
-```
-linux_battery/
-  core/        data layer: sysfs reader, UPower D-Bus client, SQLite history,
-               alerts and recorder, analytics, exports, charge control
-  widgets/     GSK-drawn gauge, charts and share bar; stat tiles and rows
-  pages/       Overview, Battery, Charger, Power, History, Advanced
-  app.py       Adw.Application, actions, exports, dialogs
-  window.py    main window, view switcher, responsive breakpoint
-  monitor_service.py   headless background recorder
-helper/        root helper for charge thresholds (run through pkexec)
-data/          desktop entries, AppStream metainfo, polkit policy, icons
-packaging/     launcher and .deb build script
-tools/         capture.py renders every page to PNG for visual checks
-```
-
 ## Data and privacy
 
 Everything stays on your machine:
